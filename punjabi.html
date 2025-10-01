@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Punjabi Songs</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <div class="navbar-container">
+            <div class="navbar-logo">
+                <span class="logo-icon">&#127925;</span>
+                <span class="logo-text">RMusic</span>
+            </div>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="downloads.html">Downloads</a></li>
+                <li><a href="reviews.html">Reviews</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="login.html">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+    <main>
+        <div class="language-buttons">
+            <a class="lang-btn allmusic" href="allmusic.html">All Music</a>
+            <a class="lang-btn hindi" href="hindi.html">Hindi</a>
+            <a class="lang-btn marathi" href="marathi.html">Marathi</a>
+            <a class="lang-btn kannada" href="kannada.html">Kannada</a>
+            <a class="lang-btn english" href="english.html">English</a>
+            <a class="lang-btn punjabi" href="punjabi.html">Punjabi</a>
+        </div>
+        <h2>Punjabi Songs</h2>
+        <div class="music-list">
+            <div class="music-card">
+                <span>Punjabi Song 1</span>
+                <audio controls src="songs/punjabi1.mp3" class="audio-player"></audio>
+                <a href="songs/punjabi1.mp3" download class="download-btn">Download</a>
+            </div>
+            <div class="music-card">
+                <span>Punjabi Song 2</span>
+                <audio controls src="songs/punjabi2.mp3" class="audio-player"></audio>
+                <a href="songs/punjabi2.mp3" download class="download-btn">Download</a>
+            </div>
+        </div>
+    </main>
+    <script>
+    if (localStorage.getItem('isLoggedIn') !== 'true') {
+        window.location.href = 'login.html';
+    }
+    document.querySelectorAll('a[href="login.html"]').forEach(function(link) {
+        link.addEventListener('click', function(e) {
+            localStorage.removeItem('isLoggedIn');
+        });
+    });
+    </script>
+</body>
+</html>

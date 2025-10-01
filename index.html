@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Music Stream - Home</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<nav>
+		<div class="navbar-container">
+			<div class="navbar-logo">
+				<span class="logo-icon">&#127925;</span>
+				<span class="logo-text">RMusic</span>
+			</div>
+			<ul>
+				<li><a href="index.html">Home</a></li>
+				<li><a href="downloads.html">Downloads</a></li>
+				<li><a href="reviews.html">Reviews</a></li>
+				<li><a href="about.html">About Us</a></li>
+				<li><a href="login.html">Logout</a></li>
+			</ul>
+		</div>
+	</nav>
+	<main>
+		<div class="top-bar">
+			<h2>Stream Music by Language</h2>
+		</div>
+		<div class="language-buttons">
+			<a class="lang-btn allmusic" href="allmusic.html">All Music</a>
+			<a class="lang-btn hindi" href="hindi.html">Hindi</a>
+			<a class="lang-btn marathi" href="marathi.html">Marathi</a>
+			<a class="lang-btn kannada" href="kannada.html">Kannada</a>
+			<a class="lang-btn english" href="english.html">English</a>
+			<a class="lang-btn punjabi" href="punjabi.html">Punjabi</a>
+		</div>
+		<div class="music-categories">
+			<div class="category lang-card" data-lang="hindi">
+				<h3>Hindi</h3>
+				<div class="music-list">
+					<div class="music-card">
+						<span>Hindi Song 1</span>
+						<audio controls src="songs/hindi1.mp3" class="audio-player"></audio>
+						<a href="songs/hindi1.mp3" download class="download-btn">Download</a>
+					</div>
+					<div class="music-card">
+						<span>Hindi Song 2</span>
+						<audio controls src="songs/hindi2.mp3" class="audio-player"></audio>
+						<a href="songs/hindi2.mp3" download class="download-btn">Download</a>
+					</div>
+				</div>
+			</div>
+			<div class="category lang-card" data-lang="marathi">
+				<h3>Marathi</h3>
+				<div class="music-list">
+					<div class="music-card">
+						<span>Marathi Song 1</span>
+						<audio controls src="songs/marathi1.mp3" class="audio-player"></audio>
+						<a href="songs/marathi1.mp3" download class="download-btn">Download</a>
+					</div>
+					<div class="music-card">
+						<span>Marathi Song 2</span>
+						<audio controls src="songs/marathi2.mp3" class="audio-player"></audio>
+						<a href="songs/marathi2.mp3" download class="download-btn">Download</a>
+					</div>
+				</div>
+			</div>
+			<div class="category lang-card" data-lang="kannada">
+				<h3>Kannada</h3>
+				<div class="music-list">
+					<div class="music-card">
+						<span>Kannada Song 1</span>
+						<audio controls src="songs/kannada1.mp3" class="audio-player"></audio>
+						<a href="songs/kannada1.mp3" download class="download-btn">Download</a>
+					</div>
+					<div class="music-card">
+						<span>Kannada Song 2</span>
+						<audio controls src="songs/kannada2.mp3" class="audio-player"></audio>
+						<a href="songs/kannada2.mp3" download class="download-btn">Download</a>
+					</div>
+				</div>
+			</div>
+			<div class="category lang-card" data-lang="english">
+				<h3>English</h3>
+				<div class="music-list">
+					<div class="music-card">
+						<span>English Song 1</span>
+						<audio controls src="songs/english1.mp3" class="audio-player"></audio>
+						<a href="songs/english1.mp3" download class="download-btn">Download</a>
+					</div>
+					<div class="music-card">
+						<span>English Song 2</span>
+						<audio controls src="songs/english2.mp3" class="audio-player"></audio>
+						<a href="songs/english2.mp3" download class="download-btn">Download</a>
+					</div>
+				</div>
+			</div>
+			<div class="category lang-card" data-lang="punjabi">
+				<h3>Punjabi</h3>
+				<div class="music-list">
+					<div class="music-card">
+						<span>Punjabi Song 1</span>
+						<audio controls src="songs/punjabi1.mp3" class="audio-player"></audio>
+						<a href="songs/punjabi1.mp3" download class="download-btn">Download</a>
+					</div>
+					<div class="music-card">
+						<span>Punjabi Song 2</span>
+						<audio controls src="songs/punjabi2.mp3" class="audio-player"></audio>
+						<a href="songs/punjabi2.mp3" download class="download-btn">Download</a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</main>
+	<script>
+	// Redirect to login if not logged in
+	if (localStorage.getItem('isLoggedIn') !== 'true') {
+		window.location.href = 'login.html';
+	}
+	// Logout logic
+	document.querySelectorAll('a[href="login.html"]').forEach(function(link) {
+		link.addEventListener('click', function(e) {
+			localStorage.removeItem('isLoggedIn');
+		});
+	});
+	// Make each language card clickable
+	document.querySelectorAll('.lang-card').forEach(function(card) {
+		card.style.cursor = 'pointer';
+		card.addEventListener('click', function() {
+			var lang = card.getAttribute('data-lang');
+			window.location.href = lang + '.html';
+		});
+		card.addEventListener('mouseover', function() {
+			card.style.boxShadow = '0 0 20px #4fc3f7, 0 4px 24px rgba(10,35,66,0.12)';
+			card.style.transform = 'scale(1.03)';
+		});
+		card.addEventListener('mouseout', function() {
+			card.style.boxShadow = '';
+			card.style.transform = '';
+		});
+	});
+	</script>
+</body>
+</html>

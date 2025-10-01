@@ -1,0 +1,430 @@
+.audio-player {
+    margin: 0 1em;
+    width: 180px;
+    min-width: 120px;
+    max-width: 220px;
+    vertical-align: middle;
+    background: #e3f0ff;
+    border-radius: 6px;
+    box-shadow: 0 1px 4px #b3c6ff44;
+}
+.download-btn {
+    background: #1976d2;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    padding: 0.4em 1em;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+    box-shadow: 0 1px 4px #b3c6ff44;
+    text-decoration: none;
+    display: inline-block;
+}
+.download-btn:hover {
+    background: #4fc3f7;
+    color: #0a2342;
+    box-shadow: 0 2px 8px #1976d244;
+}
+.lang-btn.allmusic {
+    background: linear-gradient(90deg, #1976d2 0%, #b3c6ff 100%);
+    color: #fff;
+    font-size: 1.25em;
+    letter-spacing: 2px;
+    border: 2px solid #1976d2;
+}
+.lang-btn.allmusic:hover {
+    background: linear-gradient(90deg, #4fc3f7 0%, #1976d2 100%);
+    color: #1976d2;
+    border: 2px solid #4fc3f7;
+    text-shadow: 0 2px 8px #b3c6ff88;
+}
+.language-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.2em;
+    margin-bottom: 2.5em;
+}
+.lang-btn {
+    display: inline-block;
+    padding: 0.9em 2.2em;
+    font-size: 1.2em;
+    font-weight: 600;
+    border-radius: 30px;
+    border: none;
+    background: linear-gradient(90deg, #b3c6ff 0%, #1976d2 100%);
+    color: #fff;
+    box-shadow: 0 2px 12px #b3c6ff44;
+    text-decoration: none;
+    letter-spacing: 1px;
+    transition: background 0.2s, color 0.2s, transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+    outline: none;
+    border: 2px solid transparent;
+}
+.lang-btn:hover, .lang-btn:focus {
+    background: linear-gradient(90deg, #1976d2 0%, #4fc3f7 100%);
+    color: #fff;
+    transform: scale(1.07);
+    box-shadow: 0 4px 24px #1976d244;
+    border: 2px solid #4fc3f7;
+    text-shadow: 0 2px 8px #b3c6ff88;
+}
+.lang-btn.hindi { background: linear-gradient(90deg, #e3f0ff 0%, #1976d2 100%); color: #0a2342; }
+.lang-btn.marathi { background: linear-gradient(90deg, #b3c6ff 0%, #4fc3f7 100%); color: #0a2342; }
+.lang-btn.kannada { background: linear-gradient(90deg, #b3c6ff 0%, #1976d2 100%); color: #fff; }
+.lang-btn.english { background: linear-gradient(90deg, #e3f0ff 0%, #4fc3f7 100%); color: #0a2342; }
+.lang-btn.punjabi { background: linear-gradient(90deg, #1976d2 0%, #b3c6ff 100%); color: #fff; }
+.lang-btn.hindi:hover { background: linear-gradient(90deg, #1976d2 0%, #e3f0ff 100%); color: #1976d2; }
+.lang-btn.marathi:hover { background: linear-gradient(90deg, #4fc3f7 0%, #b3c6ff 100%); color: #1976d2; }
+.lang-btn.kannada:hover { background: linear-gradient(90deg, #1976d2 0%, #b3c6ff 100%); color: #1976d2; }
+.lang-btn.english:hover { background: linear-gradient(90deg, #4fc3f7 0%, #e3f0ff 100%); color: #1976d2; }
+.lang-btn.punjabi:hover { background: linear-gradient(90deg, #b3c6ff 0%, #1976d2 100%); color: #4fc3f7; }
+@media (max-width: 700px) {
+    .language-buttons {
+        flex-direction: column;
+        gap: 0.7em;
+    }
+    .lang-btn {
+        width: 100%;
+        text-align: center;
+    }
+}
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #e3f0ff 0%, #b3c6ff 100%);
+    color: #0a2342;
+    margin: 0;
+    padding: 0;
+}
+nav {
+    background: linear-gradient(90deg, #1976d2 0%, #4fc3f7 100%);
+    padding: 0.7em 0;
+    border-radius: 0 0 18px 18px;
+    box-shadow: 0 2px 16px #b3c6ff44;
+    margin-bottom: 1.5em;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+.navbar-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2em;
+}
+.navbar-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    font-size: 1.5em;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 1px;
+    user-select: none;
+}
+.logo-icon {
+    font-size: 1.4em;
+    filter: drop-shadow(0 2px 4px #0a2342aa);
+}
+.logo-text {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #fff;
+}
+nav ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    gap: 0.7em;
+}
+nav ul li {
+    margin: 0 0.5em;
+    border-radius: 8px;
+    transition: background 0.2s, box-shadow 0.2s;
+    overflow: hidden;
+}
+nav ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.08em;
+    padding: 0.6em 1.3em;
+    display: block;
+    border-radius: 8px;
+    transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+    letter-spacing: 1px;
+}
+nav ul li a:hover, nav ul li a:focus {
+    background: #fff;
+    color: #1976d2;
+    box-shadow: 0 2px 8px #4fc3f7aa;
+    outline: none;
+}
+nav ul li:hover {
+    background: #4fc3f7;
+    box-shadow: 0 2px 8px #1976d244;
+}
+@media (max-width: 700px) {
+    .navbar-container {
+        flex-direction: column;
+        gap: 0.7em;
+        padding: 0 0.5em;
+    }
+    nav ul {
+        gap: 0.2em;
+    }
+    nav ul li a {
+        padding: 0.6em 0.7em;
+        font-size: 1em;
+    }
+    .navbar-logo {
+        font-size: 1.1em;
+    }
+}
+main {
+    max-width: 1000px;
+    margin: 2em auto;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 24px rgba(10,35,66,0.08);
+    padding: 2em;
+}
+.music-categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2em;
+    justify-content: center;
+}
+.top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2em;
+}
+.language-select {
+    background: #e3f0ff;
+    border-radius: 8px;
+    padding: 0.7em 1.2em;
+    box-shadow: 0 2px 8px rgba(79,195,247,0.10);
+    display: flex;
+    align-items: center;
+    gap: 0.7em;
+}
+.language-select label {
+    color: #1976d2;
+    font-weight: 500;
+    font-size: 1.1em;
+}
+.language-select select {
+    border-radius: 6px;
+    border: 1px solid #b3c6ff;
+    padding: 0.4em 1em;
+    font-size: 1em;
+    background: #fff;
+    color: #0a2342;
+    outline: none;
+    transition: border 0.2s;
+}
+.language-select select:focus {
+    border: 1.5px solid #1976d2;
+}
+.category {
+    background: #e3f0ff;
+    border-radius: 10px;
+    padding: 1em;
+    min-width: 220px;
+    box-shadow: 0 2px 8px rgba(79,195,247,0.08);
+    transition: box-shadow 0.2s, transform 0.2s;
+    cursor: pointer;
+}
+.category h3 {
+    color: #0a2342;
+    border-bottom: 1px solid #b3c6ff;
+    padding-bottom: 0.5em;
+    font-size: 1.3em;
+    letter-spacing: 1px;
+}
+.music-list {
+    margin-top: 1em;
+}
+.music-card {
+    background: #fff;
+    border: 1px solid #b3c6ff;
+    border-radius: 8px;
+    padding: 0.8em 1em;
+    margin-bottom: 0.7em;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 1px 4px rgba(10,35,66,0.06);
+    transition: box-shadow 0.2s, transform 0.2s;
+}
+.music-card:hover {
+    box-shadow: 0 4px 16px #b3c6ff;
+    transform: scale(1.02);
+}
+.music-card button {
+    background: #1976d2;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    padding: 0.4em 1em;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background 0.2s;
+    box-shadow: 0 1px 4px #b3c6ff44;
+}
+.music-card button:hover {
+    background: #4fc3f7;
+    color: #0a2342;
+    box-shadow: 0 2px 8px #1976d244;
+}
+.music-card span:hover {
+    color: #1976d2;
+    text-shadow: 0 1px 4px #b3c6ff;
+    cursor: pointer;
+    transition: color 0.2s, text-shadow 0.2s;
+}
+.lang-card {
+    border: 2px solid transparent;
+}
+.lang-card:hover {
+    border: 2px solid #1976d2;
+    box-shadow: 0 0 20px #4fc3f7, 0 4px 24px rgba(10,35,66,0.12);
+    transform: scale(1.03);
+    z-index: 2;
+}
+select:hover, select:focus {
+    border: 1.5px solid #4fc3f7;
+    background: #f0f7ff;
+}
+input:hover, input:focus, textarea:hover, textarea:focus {
+    border: 1.5px solid #1976d2;
+    background: #f0f7ff;
+    outline: none;
+    transition: border 0.2s, background 0.2s;
+}
+.review-form button:hover, .login-container button:hover {
+    background: #4fc3f7;
+    color: #0a2342;
+    box-shadow: 0 2px 8px #1976d244;
+}
+.login-container button:hover {
+    background: #4fc3f7;
+    color: #0a2342;
+    box-shadow: 0 2px 8px #1976d244;
+}
+.login-container input:hover, .login-container input:focus {
+    border: 1.5px solid #1976d2;
+    background: #f0f7ff;
+}
+.login-container input {
+    transition: border 0.2s, background 0.2s;
+}
+main h2 {
+    color: #1976d2;
+    font-size: 2em;
+    margin-bottom: 0.5em;
+    letter-spacing: 1px;
+}
+@media (max-width: 700px) {
+    .music-categories {
+        flex-direction: column;
+        gap: 1em;
+    }
+    .top-bar {
+        flex-direction: column;
+        gap: 1em;
+        align-items: flex-start;
+    }
+}
+.login-bg {
+    background: linear-gradient(135deg, #b3c6ff 0%, #0a2342 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.login-container {
+    background: #fff;
+    padding: 2.5em 2em;
+    border-radius: 16px;
+    box-shadow: 0 4px 32px rgba(10,35,66,0.14);
+    text-align: center;
+    max-width: 370px;
+    width: 100%;
+    min-width: 270px;
+}
+.login-container input {
+    width: 90%;
+    padding: 0.7em;
+    margin: 0.7em 0;
+    border: 1px solid #b3c6ff;
+    border-radius: 6px;
+    font-size: 1em;
+}
+.login-container button {
+    width: 100%;
+    background: #1976d2;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 0.7em;
+    font-size: 1.1em;
+    margin-top: 1em;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.login-container button:hover {
+    background: #4fc3f7;
+    color: #0a2342;
+}
+main.page-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 70vh;
+    max-width: 420px;
+    margin: 2.5em auto;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 32px rgba(10,35,66,0.10);
+    padding: 2.5em 2em;
+}
+.review-form textarea {
+    width: 100%;
+    min-height: 80px;
+    border-radius: 6px;
+    border: 1px solid #b3c6ff;
+    margin-bottom: 1em;
+    padding: 0.7em;
+    font-size: 1em;
+}
+.review-form select {
+    margin-left: 0.5em;
+    border-radius: 4px;
+    border: 1px solid #b3c6ff;
+    padding: 0.3em;
+}
+.review-form button {
+    background: #1976d2;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    padding: 0.5em 1.2em;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.review-form button:hover {
+    background: #4fc3f7;
+    color: #0a2342;
+}
